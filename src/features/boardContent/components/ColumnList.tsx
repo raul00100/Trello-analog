@@ -133,18 +133,61 @@ const ColumnList = React.memo(function ColumnList({
   const handleOnDragEnd = (result: import("@hello-pangea/dnd").DropResult) => {
     const destination = result.destination;
     if (!destination) return;
+
+    if (result.type === "COLUMN") {
+      setColumns((currentColumns) => {
+        const items = Array.from(currentColumns);
+        const [reorderedItem] = items.splice(result.source.index, 1);
+        if (!reorderedItem) return currentColumns;
+        items.splice(destination.index, 0, reorderedItem);
+        return items;
+      });
+      return;
+    }
+
+    if (result.type !== "TODO") return;
+
     setColumns((currentColumns) => {
-      const items = Array.from(currentColumns);
-      const [reorderedItem] = items.splice(result.source.index, 1);
-      items.splice(destination.index, 0, reorderedItem);
-      return items;
+      const sourceColumn = currentColumns.find(
+        (column) => column.id === result.source.droppableId,
+      );
+      const destinationColumn = currentColumns.find(
+        (column) => column.id === destination.droppableId,
+      );
+      if (!sourceColumn || !destinationColumn) return currentColumns;
+
+      const sourceTodos = [...sourceColumn.todos];
+      const [movedTodo] = sourceTodos.splice(result.source.index, 1);
+      if (!movedTodo) return currentColumns;
+
+      if (sourceColumn.id === destinationColumn.id) {
+        sourceTodos.splice(destination.index, 0, movedTodo);
+        return currentColumns.map((column) =>
+          column.id === sourceColumn.id
+            ? { ...column, todos: sourceTodos }
+            : column,
+        );
+      }
+
+      const destinationTodos = [...destinationColumn.todos];
+      destinationTodos.splice(destination.index, 0, movedTodo);
+
+      return currentColumns.map((column) => {
+        if (column.id === sourceColumn.id) {
+          return { ...column, todos: sourceTodos };
+        }
+        if (column.id === destinationColumn.id) {
+          return { ...column, todos: destinationTodos };
+        }
+        return column;
+      });
     });
   };
 
   return (
     <div className="lg:mt-10 mt-10 flex flex-row">
       <DragDropContext onDragEnd={handleOnDragEnd}>
-        <Droppable droppableId="column" direction="horizontal">
+        <Droppable droppableId="column" direction="horizontal" type="COLUMN">
           {(provided) => (
             <section
               {...provided.droppableProps}
@@ -161,13 +204,9 @@ const ColumnList = React.memo(function ColumnList({
                     {(provided) => (
                       <motion.div
                         key={column.id}
-                        layout="position"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{
-                          layout: { duration: 0.25, ease: "easeInOut" },
-                        }}
                       >
                         <div
                           ref={provided.innerRef}
@@ -185,7 +224,7 @@ const ColumnList = React.memo(function ColumnList({
                               column.id === searchColumn
                                 ? "border-sky-200 bg-sky-300/15 shadow-[0_0_24px_rgba(56,189,248,0.22)] ring-2 ring-sky-300/60"
                                 : ""
-                            } transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300`}
+                            } transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300`}
                             tabIndex={
                               column.id === searchColumn ? -1 : undefined
                             }

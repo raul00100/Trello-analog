@@ -52,7 +52,7 @@ export default function ThemeSelector() {
                   onClick={() => setCurrentTheme(option.name)}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.99 }}
-                  className={`group flex h-full w-full flex-col rounded-2xl border p-3 text-left shadow-xl shadow-black/10 backdrop-blur-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300 ${
+                  className={`group flex h-full w-full flex-col rounded-2xl border p-3 text-left shadow-xl shadow-black/10 backdrop-blur-xl transition-colors focus-visible:outline-2 focus-visible:outline-sky-300 ${
                     isSelected
                       ? "border-sky-200/80 bg-sky-300/[0.12]"
                       : "border-white/30 bg-zinc-950/45 hover:border-white/60 hover:bg-zinc-950/60"
