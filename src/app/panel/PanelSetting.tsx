@@ -62,15 +62,11 @@ export default function PanelSetting({ onSignOut }: PanelSettingProps) {
           return (
             <li
               key={idx}
-              className={
-                "path" in option && option.path === "/" && pathname === "/"
-                  ? "text-sm font-sans font-stretch-semi-expanded text-white lg:text-base"
-                  : `${optionClassName} ${
-                      "path" in option && pathname === option.path
-                        ? "underline scale-105 text-white underline-offset-3 hover:animate-pulse"
-                        : ""
-                    }`
-              }
+              className={`${optionClassName} ${
+                "path" in option && pathname === option.path
+                  ? "underline scale-105 text-white underline-offset-3 hover:animate-pulse"
+                  : ""
+              }`}
             >
               {"onClick" in option ? (
                 <button

@@ -5,8 +5,8 @@ import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 
 export default function Error404() {
   return (
-    <div className="w-screen h-screen flex justify-center items-center">
-      <div className="flex flex-col justify-center items-center h-48 w-80 rounded-lg bg-white/10 backdrop-blur-md border-1 border-white text-white">
+    <div className="flex min-h-0 w-full flex-1 items-center justify-center overflow-auto px-4 py-8">
+      <div className="flex h-48 w-full max-w-80 flex-col items-center justify-center rounded-lg border border-white bg-white/10 text-white backdrop-blur-md">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -21,8 +21,8 @@ export default function Error404() {
             d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
           />
         </svg>
-        <p className="text-2xl">Error 404 - Page not found</p>
-        <Link to="/" className="text-2xl flex items-center gap-1.5 mt-7">
+        <p className="text-center text-xl sm:text-2xl">Error 404 - Page not found</p>
+        <Link to="/" className="mt-7 flex items-center gap-1.5 text-xl sm:text-2xl">
           <ArrowBackIosNewIcon className="animate-pulse scale-110" />
           <span className="hover:underline hover:scale-105 active:scale-95 transition-all semibold">
             Home Page

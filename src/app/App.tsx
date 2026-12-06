@@ -24,7 +24,7 @@ export default function App() {
 
   if (storageStatus === "error" && authStatus !== "signedIn") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-black px-6 text-center text-white">
+      <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-black px-6 text-center text-white">
         <p>Could not connect to your cloud storage.</p>
         <p className="max-w-2xl text-sm text-red-200">{storageError}</p>
         <button
@@ -39,7 +39,7 @@ export default function App() {
 
   if (authStatus === "loading") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-black text-white">
+      <div className="flex min-h-svh items-center justify-center bg-black text-white">
         Checking your account...
       </div>
     );
@@ -51,7 +51,7 @@ export default function App() {
 
   if (storageStatus === "loading") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-black text-white">
+      <div className="flex min-h-svh items-center justify-center bg-black text-white">
         Loading your boards...
       </div>
     );
@@ -59,7 +59,7 @@ export default function App() {
 
   if (storageStatus === "error") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-black px-6 text-center text-white">
+      <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-black px-6 text-center text-white">
         <p>Could not connect to your cloud storage.</p>
         <p className="max-w-2xl text-sm text-red-200">{storageError}</p>
         <button
@@ -77,14 +77,16 @@ export default function App() {
       <div className="pointer-events-auto absolute inset-0 z-0">
         {themesOptions.find((el) => el.name === currentTheme)?.theme}
       </div>
-      <div className="relative z-10 h-screen overflow-y-hidden">
-        <NavPanel />
+      <div className="relative z-10 flex h-dvh flex-col overflow-hidden">
+        <div className="shrink-0">
+          <NavPanel />
+        </div>
         <Routes>
           <Route
             path="/"
             element={
               <div
-                className="h-screen w-screen overflow-auto"
+                className="min-h-0 w-full flex-1 overflow-auto"
                 onClick={() => setMore(false)}
               >
                 <HomePage />
@@ -95,7 +97,7 @@ export default function App() {
             path="/board/:id"
             element={
               <div
-                className="h-screen w-screen overflow-auto"
+                className="min-h-0 w-full flex-1 overflow-auto"
                 onClick={() => setMore(false)}
               >
                 <BoardPage />
@@ -106,7 +108,7 @@ export default function App() {
             path="/search"
             element={
               <div
-                className="h-screen w-screen overflow-auto"
+                className="min-h-0 w-full flex-1 overflow-auto"
                 onClick={() => setMore(false)}
               >
                 <SearchPage />
@@ -117,7 +119,7 @@ export default function App() {
             path="/theme"
             element={
               <div
-                className="h-screen w-screen overflow-auto"
+                className="min-h-0 w-full flex-1 overflow-auto"
                 onClick={() => setMore(false)}
               >
                 <ThemeSelector />

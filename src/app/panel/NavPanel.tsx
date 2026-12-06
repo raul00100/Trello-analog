@@ -16,7 +16,7 @@ import PanelSetting from "./PanelSetting";
 const textDec =
   " flex font-sans font-stretch-semi-expanded text-white antialiased";
 const divHeader =
-  "w-screen relative text-white flex flex-row justify-between items-start pt-5";
+  "w-full relative text-white flex flex-row justify-between items-start pt-5";
 const expandIcon = "scale-125 lg:size-6";
 const headerStyle =
   " font-stretch-expanded transition-all text-white font-medium text-xl hover:text-gray-300 lg:ml-25 ml-8";

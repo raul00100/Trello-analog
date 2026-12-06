@@ -1,64 +1,96 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { useThemes } from "../model/themeStore";
 
+const themeDescriptions: Record<string, string> = {
+  Black: "A clean, distraction-free dark background.",
+  Dither: "A gently animated monochrome wave.",
+  LiquidEther: "Colorful liquid shapes that respond to movement.",
+  Aurora: "Soft, shifting colors inspired by the northern lights.",
+  Squares: "A subtle animated grid with a soft glow.",
+};
+
+const themeLabels: Record<string, string> = {
+  LiquidEther: "Liquid Ether",
+};
+
 export default function ThemeSelector() {
   const { themesOptions, currentTheme, setCurrentTheme } = useThemes();
+  const { pathname } = useLocation();
 
-  const location = useLocation();
-  const pathname = location.pathname;
-  if (!themesOptions || themesOptions.length === 0)
+  if (!themesOptions || themesOptions.length === 0) {
     return (
-      <p className="text-2xl text-white flex items-center justify-center z-20 h-screen w-screen">
-        No themes found
-      </p>
+      <main className="mx-auto flex min-h-full w-full max-w-6xl items-center justify-center px-4 text-zinc-300 sm:px-6 lg:px-8">
+        No wallpapers available.
+      </main>
     );
+  }
 
   return (
     <AnimatePresence mode="wait">
-      <motion.div
+      <motion.main
         key={pathname}
         initial={{ y: 10, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -10, opacity: 0 }}
         transition={{ duration: 0.2 }}
+        className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-6 px-4 py-7 text-white sm:px-6 sm:py-9 lg:px-8"
       >
-        <ul className="flex lg:flex-row flex-col lg:pt-10 pt-5 lg:gap-10 gap-5 lg:ml-10 justify-center items-center lg:justify-between lg:items-start">
-          {themesOptions.map((element) => (
-            <li
-              key={element.name}
-              className={`flex flex-col items-center cursor-pointer backdrop-blur-md hover:scale-105 transition-all duration-300 ${
-                currentTheme === element.name ? "bg-blue-500/30" : "bg-white/20"
-              }`}
-              onClick={() =>
-                setCurrentTheme ? setCurrentTheme(element.name) : null
-              }
-            >
-              <h3
-                className={`lg:text-xl text-base font-semibold text-white border-2 lg:w-100 w-60 h-7 lg:h-10 flex justify-between items-center px-5 ${
-                  currentTheme === element.name
-                    ? "border-blue-500"
-                    : "border-zinc-400"
-                }`}
-              >
-                {element.name}
-              </h3>
-              <div
-                className={`border-b-2 border-x-2 lg:w-100 w-60 lg:h-80 h-60 flex-none z-10 ${
-                  currentTheme === element.name
-                    ? "border-blue-500"
-                    : "border-zinc-400"
-                }`}
-              >
-                {element.theme}
-              </div>
-            </li>
-          ))}
-          <div className="w-1 h-20 flex-none z-10 " />
+        <ul className="grid flex-1 auto-rows-max grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {themesOptions.map((option) => {
+            const isSelected = currentTheme === option.name;
+            const label = themeLabels[option.name] ?? option.name;
+
+            return (
+              <li key={option.name} className="min-w-0">
+                <motion.button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setCurrentTheme(option.name)}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.99 }}
+                  className={`group flex h-full w-full flex-col rounded-2xl border p-3 text-left shadow-xl shadow-black/10 backdrop-blur-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300 ${
+                    isSelected
+                      ? "border-sky-200/80 bg-sky-300/[0.12]"
+                      : "border-white/30 bg-zinc-950/45 hover:border-white/60 hover:bg-zinc-950/60"
+                  }`}
+                >
+                  <div className="relative isolate h-44 w-full overflow-hidden rounded-xl border border-white/20 bg-black sm:h-48">
+                    {option.theme}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-40" />
+                    {isSelected && (
+                      <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full border border-sky-100/40 bg-sky-300 text-slate-950 shadow-lg">
+                        <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex w-full items-start justify-between gap-3 px-1 pb-1 pt-4">
+                    <div>
+                      <h3 className="font-semibold text-white">{label}</h3>
+                      <p className="mt-1 text-sm leading-5 text-zinc-400">
+                        {themeDescriptions[option.name] ??
+                          "A background for your workspace."}
+                      </p>
+                    </div>
+                    <span
+                      className={`mt-0.5 size-5 shrink-0 rounded-full border transition-colors ${
+                        isSelected
+                          ? "border-sky-200 bg-sky-300 shadow-[inset_0_0_0_4px_rgb(9_9_11)]"
+                          : "border-white/40 group-hover:border-white/70"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                </motion.button>
+              </li>
+            );
+          })}
         </ul>
-      </motion.div>
+      </motion.main>
     </AnimatePresence>
   );
 }

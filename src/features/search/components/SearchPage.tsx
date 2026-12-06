@@ -124,7 +124,7 @@ export default function SearchPage() {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -10, opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-6xl flex-col gap-6 px-4 py-7 text-white sm:px-6 sm:py-9 lg:px-8"
+        className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-6 px-4 py-7 text-white sm:px-6 sm:py-9 lg:px-8"
       >
         <section
           aria-label="Workspace search"

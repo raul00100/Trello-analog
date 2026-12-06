@@ -161,9 +161,13 @@ const ColumnList = React.memo(function ColumnList({
                     {(provided) => (
                       <motion.div
                         key={column.id}
+                        layout="position"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
+                        transition={{
+                          layout: { duration: 0.25, ease: "easeInOut" },
+                        }}
                       >
                         <div
                           ref={provided.innerRef}
@@ -177,7 +181,7 @@ const ColumnList = React.memo(function ColumnList({
                                 columnElements.current.delete(column.id);
                               }
                             }}
-                            className={` ${columnStyle} lg:w-[272px] w-[220px] flex-col p-3 ${
+                            className={` ${columnStyle} w-[200px] sm:w-[220px] lg:w-[272px] flex-col p-3 ${
                               column.id === searchColumn
                                 ? "border-sky-200 bg-sky-300/15 shadow-[0_0_24px_rgba(56,189,248,0.22)] ring-2 ring-sky-300/60"
                                 : ""
