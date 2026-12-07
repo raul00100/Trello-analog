@@ -1,85 +1,66 @@
 # Management Tool - Kanban Board
 
-A modern web application for task management based on the **Kanban methodology**.
-Users can create boards, columns, and tasks with intuitive **drag-and-drop functionality** for smooth organization.
-The app features **dynamic live wallpapers** for a customizable visual experience and a **global search page** that allows quick navigation across all boards and tasks.
-Boards are stored in Supabase and associated with the signed-in user.
+A web-based Kanban task manager built with **React**, **TypeScript**, and **Supabase**. Create boards, organize work into columns, and manage tasks with drag and drop. Each account's boards are stored in the cloud and protected with Supabase Row Level Security (RLS).
 
----
+## Features
 
-## ✨ Features
+- **Boards** — Create, rename, and delete boards.
+- **Columns** — Create, rename, and delete columns; reorder them with drag and drop or move a column, including its tasks, to another board.
+- **Tasks (todos)** — Add, edit, and delete tasks; mark them complete; reorder them or move them between columns with drag and drop. Task details include creation, modification, and completion times where applicable.
+- **Workspace search** — Search board, column, and task names across all your boards. Opened results are kept in a recent-search list in the browser, which you can remove from or clear.
+- **Account and profile** — Register and sign in with email and password, confirm your email when confirmation is enabled, view account details, change your email or password, reset a forgotten password, and sign out. Email changes are confirmed through emailed links; password changes require a confirmation code sent to the verified email.
+- **Themes** — Choose from five backgrounds (Black, Dither, Liquid Ether, Aurora, and Squares); the selection is saved in the browser.
+- **Responsive interface** — Use the app on desktop and mobile.
 
-* 📋 **Task Management** — Add, edit, and delete tasks
-* 🗂️ **Kanban Columns** — Organize tasks by status (To Do, In Progress, Done)
-* 🎯 **Drag & Drop** — Intuitive task movement between columns
-* 🔍 **Global Search** — Quickly find boards and tasks across the app
-* 🪄 **Live Wallpapers** — Animated backgrounds for better user experience
-* 📱 **Responsive Design** — Fully functional on desktop and mobile
+Boards are stored per signed-in user in Supabase. Columns and tasks are stored as part of each board. Search history, selected theme, and a few interface preferences are stored locally in the browser.
 
----
+## Tech Stack
 
-## 🛠️ Tech Stack
+- **Vite**, **React**, and **TypeScript**
+- **Tailwind CSS** for styling
+- **shadcn/ui** for reusable UI components
+- **Supabase** for PostgreSQL storage, authentication, and row-level access policies
+- **React Context** for shared app and board state; **Zustand** for theme state
+- **@hello-pangea/dnd** for drag and drop
+- **Framer Motion** and **GSAP** for animations
+- **Material UI** and **Lucide** for icons
+- **ESLint** for linting
 
-* **Vite** + **React** + **TypeScript**
-* **Tailwind CSS** — styling and responsive layout
-* **Zustand** — theme selection state
-* **React Context** — shared board state
-* **Supabase** — PostgreSQL database and email/password authentication
-* **@hello-pangea/dnd** — smooth drag-and-drop interactions
-* **React Bits** — background
-* **ESLint** and **Prettier** — code quality and formatting
-* **Material UI** — icons and additional UI elements
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 src/
-  app/
-    App.tsx
-    board/[id]/page.tsx
-    search/page.tsx
-    theme/page.tsx
-    providers/
-      SharedProvider.tsx
+  app/                 App routes, home page, and navigation
+  backgrounds/         Animated background components
   features/
-    boards/
-      components/  BoardPage, BoardSwitcher, columns, and todos
-      model/       Board types and Supabase persistence
-    search/
-      components/  SearchPage and SearchHistory
-      model/       Search history types
-    themes/
-      components/  ThemeSelector
-      model/       Theme state
+    auth/              Sign-in, registration, and password recovery
+    boardContent/      Boards, columns, tasks, and Supabase persistence
+    profile/           Account details and email/password updates
+    search/            Workspace search and recent searches
+    themes/            Theme selection and state
   shared/
-    components/  Reusable inputs and error page
-    lib/         Supabase client
-    styles/      Global styles
-  backgrounds/  Animated background implementations
+    components/ui/     Shared UI components
+    context/           Shared app state and provider
+    lib/               Supabase client and utilities
+  main.tsx             Application entry point
+supabase/
+  migrations/          Database schema and RLS policies
 ```
 
-Feature-specific UI and model types live together under `features/`. The
-`shared/` directory is reserved for elements and context used across features.
+Feature-specific components and models live together under `src/features/`. Shared UI, application state, and utilities live under `src/shared/`.
 
----
-
-## 🧑🏻‍💻 Deployment
-
-The original repository is available at [github.com/raul00100/Trello-analog](https://github.com/raul00100/Trello-analog).
-
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-* Node.js 18.18+
-* npm or yarn
+- Node.js 18.18 or newer
+- npm
+- A Supabase project
 
-### Supabase setup
+### Configure Supabase
 
-1. Create a Supabase project. Configure email/password authentication and set the site's URL/redirect URLs for local development and deployment. Anonymous sign-ins are not required.
-2. Run [`supabase/migrations/20261029000000_create_boards.sql`](./supabase/migrations/20261029000000_create_boards.sql) in the Supabase SQL Editor. The table uses row-level security so a session can only access its own boards.
+1. Create a Supabase project and enable email/password authentication. Set the site's URL and add the local and production app URLs to the allowed redirect URLs. The app uses `/reset-password` for password recovery and `/profile` to confirm email changes.
+2. Run [`supabase/migrations/20261029000000_create_boards.sql`](./supabase/migrations/20261029000000_create_boards.sql) in the Supabase SQL Editor. It creates the boards table and RLS policies so authenticated users can only access their own boards.
 3. Copy `.env.example` to `.env.local` and set the project URL and publishable/anon key:
 
    ```env
@@ -87,44 +68,35 @@ The original repository is available at [github.com/raul00100/Trello-analog](htt
    VITE_SUPABASE_ANON_KEY=your-public-anon-key
    ```
 
-   The anon key is intended for browser apps; RLS policies enforce data access. Never put a `service_role` key in a `VITE_` variable.
-4. Install dependencies and start the app as described below.
+   These `VITE_` variables are available to the browser. The anon key is intended for client apps; RLS policies enforce data access. Never put a `service_role` key in a `VITE_` variable.
 
-Registration creates an email/password account directly and stores the user's name in Supabase Auth metadata (`full_name`) for future profile features. Users must enter the password twice. Boards are created and stored only after the user signs in. Boards from previous anonymous sessions or legacy browser storage are not imported; any leftover anonymous session from an older app version is signed out. Google sign-in and account recovery are not configured yet.
+4. Configure Supabase email templates and confirmation settings for your desired account confirmation flow. Users may need to confirm their email before signing in or changing account details.
 
-For a production deployment, add the same two public environment variables to your hosting platform and configure the production site URL and redirect URL in Supabase before registering accounts from the deployed app.
+For production, set the same public environment variables in your hosting platform and add the production URL and required redirect URLs in Supabase.
 
-### Installation & Running
-
-1. **Clone the repository**
+### Install and run
 
 ```bash
 git clone https://github.com/raul00100/Trello-analog.git management-tool
 cd management-tool
-```
-
-2. **Install dependencies**
-
-```bash
 npm install
-# or
-yarn install
-```
-
-3. **Configure Supabase** by following the setup above.
-
-4. **Start the development server**
-
-```bash
+cp .env.example .env.local
+# Add your Supabase values to .env.local
 npm run dev
-# or
-yarn dev
 ```
 
-### Production Build
+### Production build
 
 ```bash
 npm run build
-# or
-yarn build
 ```
+
+Run ESLint with:
+
+```bash
+npm run lint
+```
+
+## Repository
+
+[github.com/raul00100/Trello-analog](https://github.com/raul00100/Trello-analog)
