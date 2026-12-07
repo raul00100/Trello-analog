@@ -100,12 +100,12 @@ export default function PasswordResetPage() {
         </CardHeader>
         <CardContent>
           {sessionState === "checking" ? (
-            <p role="status" className="text-center text-sm text-muted-foreground">
+            <p className="text-center text-sm text-muted-foreground">
               Please wait...
             </p>
           ) : sessionState === "error" ? (
             <div className="flex flex-col gap-4">
-              <p role="alert" className="text-sm text-destructive">
+              <p className="text-sm text-destructive">
                 Could not verify the reset link: {sessionError}
               </p>
               <Button type="button" onClick={() => navigate("/", { replace: true })}>
@@ -114,7 +114,7 @@ export default function PasswordResetPage() {
             </div>
           ) : sessionState === "missing" ? (
             <div className="flex flex-col gap-4">
-              <p role="alert" className="text-sm text-destructive">
+              <p className="text-sm text-destructive">
                 This reset link is invalid or expired. Request a new one.
               </p>
               <Button type="button" onClick={() => navigate("/", { replace: true })}>
@@ -123,7 +123,7 @@ export default function PasswordResetPage() {
             </div>
           ) : isComplete ? (
             <div className="flex flex-col gap-4">
-              <p role="status" className="text-center text-sm text-emerald-600">
+              <p className="text-center text-sm text-emerald-600">
                 You can now continue using your account.
               </p>
               <Button type="button" onClick={() => navigate("/", { replace: true })}>
@@ -163,7 +163,7 @@ export default function PasswordResetPage() {
                 />
               </div>
               {errorMessage && (
-                <p role="alert" className="text-sm text-destructive">
+                <p className="text-sm text-destructive">
                   {errorMessage}
                 </p>
               )}

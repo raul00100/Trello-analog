@@ -74,13 +74,10 @@ export default function ChangeEmailSection({
 
   return (
     <section
-      aria-labelledby="change-email-title"
       className="rounded-2xl border border-white/30 bg-zinc-950/45 p-5 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-6"
     >
       <button
         type="button"
-        aria-expanded={isOpen}
-        aria-controls="change-email-form"
         onClick={toggleForm}
         disabled={isSubmitting}
         className="flex w-full items-center justify-between gap-3 text-left focus-visible:outline-2 focus-visible:outline-sky-300 disabled:cursor-not-allowed disabled:opacity-60"
@@ -94,7 +91,6 @@ export default function ChangeEmailSection({
           </span>
         </span>
         <ExpandMoreIcon
-          aria-hidden="true"
           className={`shrink-0 transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
@@ -103,7 +99,6 @@ export default function ChangeEmailSection({
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
-            id="change-email-form"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -116,7 +111,7 @@ export default function ChangeEmailSection({
               </p>
             ) : pendingEmail ? (
               <div className="grid gap-3 pt-5">
-                <p role="status" className="text-sm text-emerald-200">
+                <p className="text-sm text-emerald-200">
                   Supabase sent confirmation instructions for {pendingEmail}.
                   The address will change after the required links are
                   confirmed.
@@ -151,7 +146,7 @@ export default function ChangeEmailSection({
                   />
                 </label>
                 {errorMessage && (
-                  <p role="alert" className="text-sm text-red-200">
+                  <p className="text-sm text-red-200">
                     {errorMessage}
                   </p>
                 )}

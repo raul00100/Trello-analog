@@ -107,13 +107,10 @@ export default function ChangePasswordSection({
 
   return (
     <section
-      aria-labelledby="change-password-title"
       className="rounded-2xl border border-white/30 bg-zinc-950/45 p-5 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-6"
     >
       <button
         type="button"
-        aria-expanded={isOpen}
-        aria-controls="change-password-form"
         onClick={toggleForm}
         disabled={isUpdatingPassword}
         className="flex w-full items-center justify-between gap-3 text-left focus-visible:outline-2 focus-visible:outline-sky-300 disabled:cursor-not-allowed disabled:opacity-60"
@@ -130,7 +127,6 @@ export default function ChangePasswordSection({
           </span>
         </span>
         <ExpandMoreIcon
-          aria-hidden="true"
           className={`shrink-0 transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
@@ -139,7 +135,7 @@ export default function ChangePasswordSection({
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
-            id="change-password-form"
+
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -218,14 +214,14 @@ export default function ChangePasswordSection({
                 </>
               )}
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                <div aria-live="polite">
+                <div>
                   {passwordError && (
-                    <p role="alert" className="text-sm text-red-200">
+                    <p className="text-sm text-red-200">
                       {passwordError}
                     </p>
                   )}
                   {passwordMessage && (
-                    <p role="status" className="text-sm text-emerald-200">
+                    <p className="text-sm text-emerald-200">
                       {passwordMessage}
                     </p>
                   )}

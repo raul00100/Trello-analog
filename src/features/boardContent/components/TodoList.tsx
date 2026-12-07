@@ -50,26 +50,23 @@ function TodoRow({ item, provided, snapshot, onEdit, onToggle }: TodoRowProps) {
     <li
       ref={provided.innerRef}
       {...provided.draggableProps}
-      className={`relative mt-1.5 flex h-7.5 w-full items-center gap-3 rounded-md bg-zinc-300 py-1 pl-3 text-black ${
+      className={`relative mt-1.5 flex h-7.5 w-full items-center gap-3 rounded-md bg-zinc-300 py-1 pl-3 text-black xl:h-9 xl:gap-4 xl:py-1.5 xl:pl-4 ${
         snapshot.isDragging ? "z-20 opacity-80 shadow-lg" : ""
       }`}
     >
       <div className="relative flex w-full min-w-0 flex-row items-center justify-between">
         <button
           type="button"
-          aria-label={`Edit ${item.text}`}
           onClick={onEdit}
           className="absolute inset-0 z-0 rounded bg-transparent p-0 focus-visible:outline focus-visible:outline-offset-[-2px] focus-visible:outline-white cursor-pointer"
         />
-        <label className="relative z-10 inline-flex shrink-0 cursor-pointer items-center">
-          <input
-            type="checkbox"
-            className="sr-only peer"
-            checked={item.done}
-            onChange={onToggle}
-          />
+        <button
+          type="button"
+          onClick={onToggle}
+          className="relative z-10 inline-flex shrink-0 cursor-pointer items-center"
+        >
           <div
-            className={`w-[19px] h-[19px] rounded-full border-2 mr-2 flex items-center justify-center ${
+            className={`w-[19px] h-[19px] rounded-full border-2 mr-2 flex items-center justify-center xl:w-6 xl:h-6 xl:mr-3 ${
               item.done ? "bg-lime-600 border-none" : "border-black"
             } transition-all`}
           >
@@ -79,9 +76,9 @@ function TodoRow({ item, provided, snapshot, onEdit, onToggle }: TodoRowProps) {
               }`}
             />
           </div>
-        </label>
+        </button>
         <span
-          className={`pointer-events-none relative z-10 min-w-0 flex-1 truncate text-left lg:text-base text-sm mr-2 ${
+          className={`pointer-events-none relative z-10 min-w-0 flex-1 truncate text-left lg:text-base text-sm mr-2 xl:text-lg ${
             item.done ? "line-through text-gray-400" : ""
           }`}
         >
@@ -90,7 +87,6 @@ function TodoRow({ item, provided, snapshot, onEdit, onToggle }: TodoRowProps) {
         <button
           type="button"
           {...provided.dragHandleProps}
-          aria-label={`Move ${item.text}`}
           title="Drag to move"
           className="relative z-10 flex shrink-0 cursor-grab items-center justify-center text-zinc-600 active:cursor-grabbing"
         >
@@ -283,7 +279,7 @@ export default function TodoList({
         <button
           type="button"
           onClick={() => setMode({ type: "adding" })}
-          className={` ${todos.length === 0 ? "mt-1" : ""} font-bold text-white text-sm flex items-center gap-1.5 hover:bg-black active:bg-zinc-800 pl-2 rounded-sm py-1 transition-all cursor-pointer mb-3 opacity-60 hover:opacity-100`}
+          className={` ${todos.length === 0 ? "mt-1" : ""} font-bold text-white text-sm flex items-center gap-1.5 hover:bg-black active:bg-zinc-800 pl-2 rounded-sm py-1 transition-all cursor-pointer mb-3 opacity-60 hover:opacity-100 xl:text-base xl:pl-3 xl:py-2`}
         >
           <AddIcon />
           Add Todo

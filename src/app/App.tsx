@@ -150,7 +150,6 @@ export default function App() {
       </div>
       {storageError && (
         <div
-          role="alert"
           className="fixed bottom-3 right-3 z-50 rounded bg-red-950/90 px-4 py-2 text-sm text-white"
         >
           Could not save changes: {storageError}

@@ -72,30 +72,30 @@ export default function TodoEditModal({
       onClick={(event) => {
         if (isPresent && event.target === event.currentTarget) onCancel();
       }}
-      className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,32rem)] max-w-none overflow-y-auto rounded-xl border border-zinc-600 bg-zinc-950 p-0 text-white shadow-xl"
+      className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,32rem)] max-w-none overflow-y-auto rounded-xl border border-zinc-600 bg-zinc-950 p-0 text-white shadow-xl xl:max-h-[92vh] xl:w-[min(90vw,40rem)]"
     >
       <form
         onSubmit={(event) => {
           event.preventDefault();
           onSave();
         }}
-        className="flex flex-col p-5"
+        className="flex flex-col p-5 xl:p-6"
       >
-        <h2 id="todo-edit-title" className="text-xl font-semibold mb-5">
+        <h2 id="todo-edit-title" className="text-xl font-semibold mb-5 xl:text-2xl">
           Edit todo
         </h2>
         <Textarea
           ref={textareaRef}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="min-h-32 mb-5 resize-y border-zinc-600 bg-black text-white focus-visible:ring-white focus-visible:ring-offset-0"
+          className="min-h-32 mb-5 resize-y border-zinc-600 bg-black text-white focus-visible:ring-white focus-visible:ring-offset-0 xl:min-h-40 xl:text-lg"
         />
 
         {(createdAt || lastModifiedAt || completedAt) && (
           <div className="mb-5 flex flex-col gap-2">
             {createdAt && (
               <div className="flex items-center">
-                <p className="text-sm text-zinc-400">
+                <p className="text-sm text-zinc-400 xl:text-base">
                   Created at{" "}
                   <time dateTime={createdAt}>
                     {new Date(createdAt).toLocaleString(undefined, {
@@ -150,7 +150,7 @@ export default function TodoEditModal({
               <div className="min-h-0 overflow-hidden">
                 <div className="flex flex-col gap-2 border-l border-zinc-800 pl-3 mb-2">
                   {lastModifiedAt && (
-                    <p className="text-sm text-zinc-400">
+                    <p className="text-sm text-zinc-400 xl:text-base">
                       Last modified{" "}
                       <time dateTime={lastModifiedAt}>
                         {new Date(lastModifiedAt).toLocaleString(undefined, {
@@ -161,7 +161,7 @@ export default function TodoEditModal({
                     </p>
                   )}
                   {completedAt && (
-                    <p className="text-sm text-zinc-400">
+                    <p className="text-sm text-zinc-400 xl:text-base">
                       Completed at{" "}
                       <time dateTime={completedAt}>
                         {new Date(completedAt).toLocaleString(undefined, {
@@ -178,17 +178,28 @@ export default function TodoEditModal({
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Button type="button" variant="destructive" onClick={onDelete}>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={onDelete}
+            className="xl:h-11 xl:px-6 xl:text-base"
+          >
             Delete
           </Button>
           <div className="flex gap-3">
-            <Button type="button" variant="outline" onClick={onCancel}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onCancel}
+              className="xl:h-11 xl:px-6 xl:text-base"
+            >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={value.trim() === ""}
               variant="secondary"
+              className="xl:h-11 xl:px-6 xl:text-base"
             >
               Save
             </Button>

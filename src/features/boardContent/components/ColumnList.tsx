@@ -22,7 +22,7 @@ export type ColumnListProps = {
 };
 
 const columnStyle =
-  "text-white bg-white/20 backdrop-blur-md border-1 border-zinc-400 rounded-lg lg:ml-10 ml-5 flex ";
+  "text-white bg-white/20 backdrop-blur-md border-1 border-zinc-400 rounded-lg lg:ml-10 ml-5 flex xl:ml-12";
 const grab = "flex justify-center rotate-90";
 
 const ColumnList = React.memo(function ColumnList({
@@ -265,7 +265,7 @@ const ColumnList = React.memo(function ColumnList({
                                 columnElements.current.delete(column.id);
                               }
                             }}
-                            className={` ${columnStyle} w-[200px] sm:w-[220px] lg:w-[272px] flex-col p-3 ${
+                            className={` ${columnStyle} w-[200px] sm:w-[220px] lg:w-[272px] flex-col p-3 xl:w-[340px] xl:p-4 ${
                               column.id === searchColumn
                                 ? "border-sky-200 bg-sky-300/15 shadow-[0_0_24px_rgba(56,189,248,0.22)] ring-2 ring-sky-300/60"
                                 : ""
@@ -275,7 +275,7 @@ const ColumnList = React.memo(function ColumnList({
                             }
                           >
                             <div className="flex flex-row min-w-0 items-center justify-between">
-                              <h2 className="min-w-0 flex-1 truncate font-sans text-base font-medium text-white lg:text-lg">
+                              <h2 className="min-w-0 flex-1 truncate font-sans text-base font-medium text-white lg:text-lg xl:text-xl">
                                 {column.name}
                               </h2>
                               <button
@@ -285,9 +285,8 @@ const ColumnList = React.memo(function ColumnList({
                                   setTodoEditRequest(null);
                                   setEditingColumnId(column.id);
                                 }}
-                                aria-label={`Open column: ${column.name || "Untitled"}`}
                                 title="Open column"
-                                className="flex items-center justify-center scale-95  cursor-pointer rounded p-1 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-white"
+                                className="flex items-center justify-center scale-95  cursor-pointer rounded p-1 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-white xl:scale-100"
                               >
                                 <EditIcon fontSize="small" />
                               </button>
@@ -338,7 +337,7 @@ const ColumnList = React.memo(function ColumnList({
               {provided.placeholder}
               <button
                 onClick={addColumn}
-                className="bg-white/20 backdrop-blur-md border-1 border-zinc-400 text-white font-semibold bg-opa active:scale-90 lg:w-40 lg:h-11 w-34 h-9 rounded-md lg:text-base text-sm flex items-center justify-center cursor-pointer transition-all lg:mx-10 mx-5 flex-none z-0"
+                className="bg-white/20 backdrop-blur-md border-1 border-zinc-400 text-white font-semibold bg-opa active:scale-90 lg:w-40 lg:h-11 w-34 h-9 rounded-md lg:text-base text-sm flex items-center justify-center cursor-pointer transition-all lg:mx-10 mx-5 flex-none z-0 xl:w-48 xl:h-14 xl:text-lg xl:mx-12"
               >
                 <span className="mr-2"> Add a column </span>
                 <AssignmentAddIcon className="scale-90 lg:scale-100" />

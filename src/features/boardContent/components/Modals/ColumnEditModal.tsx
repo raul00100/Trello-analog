@@ -77,16 +77,16 @@ export default function ColumnEditModal({
       onClick={(event) => {
         if (isPresent && event.target === event.currentTarget) onCancel();
       }}
-      className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,32rem)] max-w-none overflow-y-auto rounded-xl border border-zinc-600 bg-zinc-950 p-0 text-white shadow-xl"
+      className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,32rem)] max-w-none overflow-y-auto rounded-xl border border-zinc-600 bg-zinc-950 p-0 text-white shadow-xl xl:max-h-[92vh] xl:w-[min(90vw,40rem)]"
     >
       <form
         onSubmit={(event) => {
           event.preventDefault();
           onSave(name.trim());
         }}
-        className="flex flex-col gap-5 p-5"
+        className="flex flex-col gap-5 p-5 xl:gap-6 xl:p-6"
       >
-        <h2 id="column-edit-title" className="text-xl font-semibold">
+        <h2 id="column-edit-title" className="text-xl font-semibold xl:text-2xl">
           {isCreating ? "Create new column" : "Edit column"}
         </h2>
         <Input
@@ -94,10 +94,10 @@ export default function ColumnEditModal({
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="Column name"
-          className="border-zinc-600 bg-black text-white focus-visible:ring-white focus-visible:ring-offset-0"
+          className="border-zinc-600 bg-black text-white focus-visible:ring-white focus-visible:ring-offset-0 xl:h-12 xl:text-lg"
         />
         {column.createdAt && !isCreating && (
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-zinc-400 xl:text-base">
             Created at:{" "}
             <time dateTime={column.createdAt}>
               {new Date(column.createdAt).toLocaleString(undefined, {
@@ -115,21 +115,19 @@ export default function ColumnEditModal({
               : { height: "auto", opacity: 1 }
           }
           transition={{ duration: 0.24, ease: "easeInOut" }}
-          aria-hidden={Boolean(selectedBoardId)}
-          inert={Boolean(selectedBoardId)}
           className="min-h-0 overflow-hidden"
         >
-          <h3 id="column-todos-title" className="mb-2 font-medium">
+          <h3 id="column-todos-title" className="mb-2 font-medium xl:text-lg">
             Todos ({column.todos.length})
           </h3>
           {column.todos.length > 0 ? (
-            <ul className="max-h-64 space-y-2 overflow-y-auto rounded-md border border-zinc-700 p-3">
+            <ul className="max-h-64 space-y-2 overflow-y-auto rounded-md border border-zinc-700 p-3 xl:max-h-80 xl:p-4">
               {column.todos.map((todo) => (
-                <li key={todo.id} className="min-w-0 text-sm">
+                <li key={todo.id} className="min-w-0 text-sm xl:text-base">
                   <button
                     type="button"
                     onClick={() => onEditTodo(todo.id)}
-                    className="flex w-full min-w-0 min-h-8 px-2 py-1 cursor-pointer items-center gap-2 rounded text-left hover:bg-white/10 focus-visible:outline focus-visible:outline-white"
+                    className="flex w-full min-w-0 min-h-8 px-2 py-1 cursor-pointer items-center gap-2 rounded text-left hover:bg-white/10 focus-visible:outline focus-visible:outline-white xl:min-h-10 xl:px-3 xl:py-2"
                   >
                     <span className="flex min-w-0 flex-1 flex-col items-start">
                       <span
@@ -152,29 +150,23 @@ export default function ColumnEditModal({
               ))}
             </ul>
           ) : (
-            <p className="rounded-md border border-zinc-700 p-3 text-sm text-zinc-400">
+            <p className="rounded-md border border-zinc-700 p-3 text-sm text-zinc-400 xl:p-4 xl:text-base">
               No todos in this column.
             </p>
           )}
         </motion.section>
         {!isCreating && (
           <section className="grid gap-2">
-            <h3 className="font-medium">Move column to another board</h3>
+            <h3 className="font-medium xl:text-lg">Move column to another board</h3>
             {boardsToMove.length > 0 ? (
               <>
-                <label
-                  htmlFor="column-target-board"
-                  className="sr-only"
-                >
-                  Choose destination board
-                </label>
                 <select
                   id="column-target-board"
                   value={selectedBoardId ?? ""}
                   onChange={(event) =>
                     setSelectedBoardId(event.target.value || null)
                   }
-                  className="h-9 w-full rounded-md border border-zinc-600 bg-black px-3 py-1 text-base text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-0 md:text-sm"
+                  className="h-9 w-full rounded-md border border-zinc-600 bg-black px-3 py-1 text-base text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-0 md:text-sm xl:h-11 xl:px-4 xl:text-base"
                 >
                   <option value="" disabled>
                     Select a board
@@ -187,7 +179,7 @@ export default function ColumnEditModal({
                 </select>
               </>
             ) : (
-              <p className="rounded-md border border-zinc-700 p-3 text-sm text-zinc-400">
+              <p className="rounded-md border border-zinc-700 p-3 text-sm text-zinc-400 xl:p-4 xl:text-base">
                 No other boards available.
               </p>
             )}
@@ -203,24 +195,36 @@ export default function ColumnEditModal({
               type="button"
               variant="outline"
               onClick={() => setSelectedBoardId(null)}
+              className="xl:h-11 xl:px-6 xl:text-base"
             >
               Cancel
             </Button>
           ) : (
             <>
               {!isCreating && (
-                <Button type="button" variant="destructive" onClick={onDelete}>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={onDelete}
+                  className="xl:h-11 xl:px-6 xl:text-base"
+                >
                   Delete column
                 </Button>
               )}
               <div className="flex gap-3">
-                <Button type="button" variant="outline" onClick={onCancel}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={onCancel}
+                  className="xl:h-11 xl:px-6 xl:text-base"
+                >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={name.trim() === ""}
                   variant="secondary"
+                  className="xl:h-11 xl:px-6 xl:text-base"
                 >
                   {isCreating ? "Create" : "Save"}
                 </Button>
@@ -242,6 +246,7 @@ export default function ColumnEditModal({
                   variant="secondary"
                   disabled={name.trim() === ""}
                   onClick={() => onMove(selectedBoardId, name.trim())}
+                  className="xl:h-11 xl:px-6 xl:text-base"
                 >
                   Move column
                 </Button>

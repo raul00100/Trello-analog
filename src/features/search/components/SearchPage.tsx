@@ -107,9 +107,7 @@ export default function SearchPage() {
   };
 
   const deleteHistory = (index: number) => {
-    saveHistory(
-      history.filter((_, itemIndex) => itemIndex !== index),
-    );
+    saveHistory(history.filter((_, itemIndex) => itemIndex !== index));
   };
 
   const clearHistory = () => saveHistory([]);
@@ -124,23 +122,17 @@ export default function SearchPage() {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -10, opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-6 px-4 py-7 text-white sm:px-6 sm:py-9 lg:px-8"
+        className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-6 px-4 py-7 text-white sm:px-6 sm:py-9 lg:px-8 xl:max-w-screen-2xl xl:gap-8 xl:px-10 xl:py-12"
       >
-        <section
-          aria-label="Workspace search"
-          className="rounded-2xl border border-white/40 bg-zinc-950/55 p-4 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-5"
-        >
+        <section className="rounded-2xl border border-white/40 bg-zinc-950/55 p-4 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-5 xl:p-7">
           <label
             htmlFor="workspace-search"
-            className="mb-3 block text-sm font-medium text-zinc-200"
+            className="mb-3 block text-sm font-medium text-zinc-200 xl:mb-4 xl:text-base"
           >
             Search your workspace
           </label>
           <div className="relative">
-            <SearchIcon
-              aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
-            />
+            <SearchIcon className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" />
             <Input
               id="workspace-search"
               type="text"
@@ -148,14 +140,13 @@ export default function SearchPage() {
               onChange={(event) => setSearchText(event.target.value)}
               autoFocus
               placeholder="Try a board, column, or task name"
-              className="h-12 rounded-xl border-white/40 bg-black/30 pl-12 pr-12 text-base text-white placeholder:text-zinc-500 focus-visible:border-sky-300 focus-visible:ring-sky-300/50"
+              className="h-12 rounded-xl border-white/40 bg-black/30 pl-12 pr-12 text-base text-white placeholder:text-zinc-500 focus-visible:border-sky-300 focus-visible:ring-sky-300/50 xl:h-14 xl:pl-14 xl:pr-14 xl:text-lg"
             />
             {searchText && (
               <button
                 type="button"
-                aria-label="Clear search"
                 onClick={() => setSearchText("")}
-                className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"
+                className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300"
               >
                 <CloseIcon fontSize="small" />
               </button>
@@ -163,20 +154,17 @@ export default function SearchPage() {
           </div>
         </section>
 
-        <div className="grid flex-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(18rem,0.85fr)]">
-          <section
-            aria-labelledby="search-results-title"
-            className="flex h-full flex-col rounded-2xl border border-white/40 bg-zinc-950/40 p-4 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-6"
-          >
+        <div className="grid flex-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(18rem,0.85fr)] xl:gap-7 xl:grid-cols-[minmax(0,1.65fr)_minmax(22rem,0.85fr)]">
+          <section className="flex h-full flex-col rounded-2xl border border-white/40 bg-zinc-950/40 p-4 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-6 xl:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <h3
                   id="search-results-title"
-                  className="text-lg font-semibold sm:text-xl"
+                  className="text-lg font-semibold sm:text-xl xl:text-2xl"
                 >
                   Results
                 </h3>
-                <p className="mt-1 text-sm text-zinc-400">
+                <p className="mt-1 text-sm text-zinc-400 xl:text-base">
                   {query
                     ? `${filtered.length} ${
                         filtered.length === 1 ? "result" : "results"
@@ -192,14 +180,14 @@ export default function SearchPage() {
             </div>
 
             {!query ? (
-              <div className="flex min-h-60 flex-1 flex-col items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br from-sky-300/[0.06] via-white/[0.02] to-transparent px-5 text-center">
-                <span className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-sky-200/25 bg-sky-300/10 text-sky-200">
+              <div className="flex min-h-60 flex-1 flex-col items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br from-sky-300/[0.06] via-white/[0.02] to-transparent px-5 text-center xl:min-h-80 xl:px-8">
+                <span className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-sky-200/25 bg-sky-300/10 text-sky-200 xl:size-14">
                   <SearchIcon />
                 </span>
                 <p className="font-medium text-white">
                   Your results will appear here
                 </p>
-                <p className="mt-1 max-w-sm text-sm leading-6 text-zinc-400">
+                <p className="mt-1 max-w-sm text-sm leading-6 text-zinc-400 xl:text-base xl:leading-7">
                   Enter a name above to find the board, column, or task you
                   need.
                 </p>
@@ -228,16 +216,15 @@ export default function SearchPage() {
                           setSearchColumn(item.columnId);
                           handleHistory(item);
                         }}
-                        className="group flex min-h-16 items-center gap-3 rounded-xl border border-white/30 bg-white/[0.04] px-4 py-3 transition hover:border-white/70 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"
+                        className="group flex min-h-16 items-center gap-3 rounded-xl border border-white/30 bg-white/[0.04] px-4 py-3 transition hover:border-white/70 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-sky-300 xl:min-h-20 xl:gap-4 xl:px-5 xl:py-4"
                       >
-                        <span className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:text-base">
+                        <span className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:text-base xl:gap-3 xl:text-lg">
                           <span className="truncate font-medium text-white">
                             {item.boardName}
                           </span>
                           {item.colName && (
                             <>
                               <ArrowForwardIosIcon
-                                aria-hidden="true"
                                 className="shrink-0 text-zinc-500"
                                 sx={{ fontSize: 12 }}
                               />
@@ -249,7 +236,6 @@ export default function SearchPage() {
                           {item.todoName && (
                             <>
                               <ArrowForwardIosIcon
-                                aria-hidden="true"
                                 className="shrink-0 text-zinc-500"
                                 sx={{ fontSize: 12 }}
                               />
@@ -259,7 +245,7 @@ export default function SearchPage() {
                             </>
                           )}
                         </span>
-                        <span className="shrink-0 rounded-full border border-white/25 bg-black/20 px-2.5 py-1 text-xs text-zinc-300">
+                        <span className="shrink-0 rounded-full border border-white/25 bg-black/20 px-2.5 py-1 text-xs text-zinc-300 xl:px-3 xl:py-1.5 xl:text-sm">
                           {resultType}
                         </span>
                       </Link>
@@ -268,15 +254,12 @@ export default function SearchPage() {
                 })}
               </ul>
             ) : (
-              <div
-                role="status"
-                className="flex min-h-60 flex-1 flex-col items-center justify-center rounded-xl border border-white/25 bg-white/[0.02] px-5 text-center"
-              >
-                <span className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-white/20 bg-white/5 text-zinc-400">
+              <div className="flex min-h-60 flex-1 flex-col items-center justify-center rounded-xl border border-white/25 bg-white/[0.02] px-5 text-center xl:min-h-80 xl:px-8">
+                <span className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-white/20 bg-white/5 text-zinc-400 xl:size-14">
                   <SearchIcon />
                 </span>
                 <p className="font-medium text-zinc-200">No matches found</p>
-                <p className="mt-1 max-w-sm text-sm leading-6 text-zinc-400">
+                <p className="mt-1 max-w-sm text-sm leading-6 text-zinc-400 xl:text-base xl:leading-7">
                   Try another name or a shorter search.
                 </p>
               </div>

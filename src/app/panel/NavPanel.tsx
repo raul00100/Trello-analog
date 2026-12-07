@@ -132,7 +132,7 @@ export default function NavPanel() {
           </div>
         ) : isHome ? (
           <div className="font-stretch-expanded text-xl font-medium text-white lg:ml-25 ml-8">
-            <div className="flex items-center" aria-current="page">
+            <div className="flex items-center">
               <HomeIcon className="mr-2" />
               <span className="hidden lg:block">Home</span>
             </div>

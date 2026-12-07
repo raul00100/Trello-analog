@@ -65,10 +65,14 @@ export default function AuthPage() {
         const savedBoardId = localStorage.getItem("boardId") ?? "0";
         navigate(`/board/${savedBoardId}`, { replace: true });
       } else {
-        const needsEmailConfirmation = await register(name, signUpEmail, password);
+        const needsEmailConfirmation = await register(
+          name,
+          signUpEmail,
+          password,
+        );
         if (needsEmailConfirmation) {
           setInfoMessage(
-            "Check your email and confirm the address to finish creating your account, then sign in."
+            "Check your email and confirm the address to finish creating your account, then sign in.",
           );
         } else {
           navigate("/board/0", { replace: true });
@@ -76,7 +80,7 @@ export default function AuthPage() {
       }
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : "Authentication failed."
+        error instanceof Error ? error.message : "Authentication failed.",
       );
     } finally {
       setIsSubmitting(false);
@@ -95,7 +99,7 @@ export default function AuthPage() {
 
   return (
     <main className="dark flex min-h-svh items-center justify-center bg-background p-6 text-foreground md:p-10">
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-sm md:scale-125">
         <CardHeader className="items-center text-center">
           <div className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <GalleryVerticalEnd className="size-5" />
@@ -220,12 +224,12 @@ export default function AuthPage() {
             )}
 
             {errorMessage && (
-              <p role="alert" className="text-sm text-destructive">
+              <p className="text-sm text-destructive">
                 {errorMessage}
               </p>
             )}
             {infoMessage && (
-              <p role="status" className="text-sm text-emerald-600">
+              <p className="text-sm text-emerald-600">
                 {infoMessage}
               </p>
             )}

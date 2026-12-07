@@ -25,12 +25,7 @@ export function validatePassword(password: string): string | null {
   return null;
 }
 
-export function validateRegistration(
-  name: string,
-  email: string,
-  password: string,
-  confirmPassword: string
-): string | null {
+export function validateName(name: string): string | null {
   const normalizedName = name.trim();
   if (!normalizedName) return "Enter your name.";
   if (normalizedName.length > NAME_MAX_LENGTH) {
@@ -40,11 +35,22 @@ export function validateRegistration(
     (character) => {
       const codePoint = character.codePointAt(0) ?? 0;
       return codePoint < 32 || codePoint === 127;
-    }
+    },
   );
   if (containsControlCharacter) {
     return "Name contains invalid characters.";
   }
+  return null;
+}
+
+export function validateRegistration(
+  name: string,
+  email: string,
+  password: string,
+  confirmPassword: string
+): string | null {
+  const nameError = validateName(name);
+  if (nameError) return nameError;
 
   const emailError = validateEmail(email);
   if (emailError) return emailError;
