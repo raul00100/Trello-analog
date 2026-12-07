@@ -17,6 +17,7 @@ import ColumnEditModal from "./Modals/ColumnEditModal";
 export type ColumnListProps = {
   columns: Column[];
   setColumns: React.Dispatch<React.SetStateAction<Column[]>>;
+  currentBoardId: string;
   openColumnId?: string | null;
 };
 
@@ -27,13 +28,18 @@ const grab = "flex justify-center rotate-90";
 const ColumnList = React.memo(function ColumnList({
   columns,
   setColumns,
+  currentBoardId,
   openColumnId,
 }: ColumnListProps) {
-  const { searchColumn } = useSharedProvider();
+  const { searchColumn, boards, setBoards } = useSharedProvider();
   const columnElements = React.useRef(new Map<string, HTMLDivElement>());
   const [editingColumnId, setEditingColumnId] = useState<string | null>(null);
   const [newColumnDraft, setNewColumnDraft] = useState<Column | null>(null);
   const [todoEditRequest, setTodoEditRequest] = useState<{
+    columnId: string;
+    todoId: string;
+  } | null>(null);
+  const [pendingTodoEditRequest, setPendingTodoEditRequest] = useState<{
     columnId: string;
     todoId: string;
   } | null>(null);
@@ -118,6 +124,45 @@ const ColumnList = React.memo(function ColumnList({
     setColumns((currentColumns) =>
       currentColumns.filter((column) => column.id !== editingColumnId),
     );
+    setEditingColumnId(null);
+    setNewColumnDraft(null);
+    setTodoEditRequest(null);
+  };
+
+  const moveColumnToBoard = (targetBoardId: string, name: string) => {
+    if (!editingColumnId || targetBoardId === currentBoardId) return;
+
+    setBoards((currentBoards) => {
+      const sourceBoard = currentBoards.find(
+        (board) => board.id === currentBoardId,
+      );
+      const targetBoard = currentBoards.find(
+        (board) => board.id === targetBoardId,
+      );
+      const columnToMove = sourceBoard?.lists.find(
+        (column) => column.id === editingColumnId,
+      );
+      if (!sourceBoard || !targetBoard || !columnToMove) return currentBoards;
+
+      return currentBoards.map((board) => {
+        if (board.id === currentBoardId) {
+          return {
+            ...board,
+            lists: board.lists.filter(
+              (column) => column.id !== editingColumnId,
+            ),
+          };
+        }
+        if (board.id === targetBoardId) {
+          return {
+            ...board,
+            lists: [...board.lists, { ...columnToMove, name }],
+          };
+        }
+        return board;
+      });
+    });
+
     setEditingColumnId(null);
     setNewColumnDraft(null);
     setTodoEditRequest(null);
@@ -302,25 +347,34 @@ const ColumnList = React.memo(function ColumnList({
           )}
         </Droppable>
       </DragDropContext>
-      {editingColumn && (
-        <ColumnEditModal
-          key={editingColumn.id}
-          column={editingColumn}
-          isCreating={newColumnDraft !== null}
-          onSave={saveColumnName}
-          onDelete={deleteColumn}
-          onCancel={cancelColumnEdit}
-          onEditTodo={(todoId) => {
-            setTodoEditRequest({ columnId: editingColumn.id, todoId });
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                setEditingColumnId(null);
-                setNewColumnDraft(null);
+      <AnimatePresence
+        onExitComplete={() => {
+          if (!pendingTodoEditRequest) return;
+          setTodoEditRequest(pendingTodoEditRequest);
+          setPendingTodoEditRequest(null);
+        }}
+      >
+        {editingColumn && (
+          <ColumnEditModal
+            key={editingColumn.id}
+            column={editingColumn}
+            isCreating={newColumnDraft !== null}
+            onSave={saveColumnName}
+            onDelete={deleteColumn}
+            onCancel={cancelColumnEdit}
+            boardsToMove={boards.filter((board) => board.id !== currentBoardId)}
+            onMove={moveColumnToBoard}
+            onEditTodo={(todoId) => {
+              setPendingTodoEditRequest({
+                columnId: editingColumn.id,
+                todoId,
               });
-            });
-          }}
-        />
-      )}
+              setEditingColumnId(null);
+              setNewColumnDraft(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 });

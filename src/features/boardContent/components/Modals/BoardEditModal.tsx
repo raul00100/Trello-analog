@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, usePresence, useReducedMotion } from "framer-motion";
 
 import { Button } from "../../../../shared/components/ui/button";
 import { Input } from "../../../../shared/components/ui/input";
@@ -24,6 +25,8 @@ export default function BoardEditModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(board.name);
+  const [isPresent, safeToRemove] = usePresence();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -37,17 +40,33 @@ export default function BoardEditModal({
   }, []);
 
   return (
-    <dialog
+    <motion.dialog
       ref={dialogRef}
       aria-labelledby="board-edit-title"
+      data-modal-motion=""
+      data-exiting={!isPresent ? "" : undefined}
+      initial={{ opacity: 0, scale: 0.96, y: 8 }}
+      animate={
+        isPresent
+          ? { opacity: 1, scale: 1, y: 0 }
+          : { opacity: 0, scale: 0.96, y: 8 }
+      }
+      transition={{
+        duration: reduceMotion ? 0 : 0.18,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      onAnimationComplete={() => {
+        if (!isPresent) safeToRemove?.();
+      }}
+      style={{ pointerEvents: isPresent ? "auto" : "none" }}
       onCancel={(event) => {
         event.preventDefault();
-        onCancel();
+        if (isPresent) onCancel();
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onCancel();
+        if (isPresent && event.target === event.currentTarget) onCancel();
       }}
-      className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,32rem)] max-w-none overflow-y-auto rounded-xl border border-zinc-600 bg-zinc-950 p-0 text-white shadow-xl backdrop:bg-black/70"
+      className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,32rem)] max-w-none overflow-y-auto rounded-xl border border-zinc-600 bg-zinc-950 p-0 text-white shadow-xl"
     >
       <form
         onSubmit={(event) => {
@@ -122,6 +141,6 @@ export default function BoardEditModal({
           </div>
         </div>
       </form>
-    </dialog>
+    </motion.dialog>
   );
 }

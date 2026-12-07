@@ -119,3 +119,22 @@
     @apply bg-background text-foreground;
   }
 }
+
+dialog[data-modal-motion]::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  transition: background-color 180ms ease-out;
+}
+
+dialog[data-modal-motion]:modal::backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+dialog[data-modal-motion][data-exiting]::backdrop {
+  background-color: rgb(0 0 0 / 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[data-modal-motion]::backdrop {
+    transition-duration: 0ms;
+  }
+}

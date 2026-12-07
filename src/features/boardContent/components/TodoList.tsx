@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import AddIcon from "@mui/icons-material/Add";
 import DoneOutlineIcon from "@mui/icons-material/DoneOutline";
@@ -288,24 +289,27 @@ export default function TodoList({
           Add Todo
         </button>
       )}
-      {mode.type === "editing" && (
-        <TodoEditModal
-          value={mode.value}
-          createdAt={mode.createdAt}
-          lastModifiedAt={mode.lastModifiedAt}
-          completedAt={mode.completedAt}
-          onChange={(value) =>
-            setMode((currentMode) =>
-              currentMode.type === "editing"
-                ? { ...currentMode, value }
-                : currentMode,
-            )
-          }
-          onSave={saveTodoEdit}
-          onDelete={() => removeTodo(mode.todoId)}
-          onCancel={() => setMode({ type: "idle" })}
-        />
-      )}
+      <AnimatePresence>
+        {mode.type === "editing" && (
+          <TodoEditModal
+            key={mode.todoId}
+            value={mode.value}
+            createdAt={mode.createdAt}
+            lastModifiedAt={mode.lastModifiedAt}
+            completedAt={mode.completedAt}
+            onChange={(value) =>
+              setMode((currentMode) =>
+                currentMode.type === "editing"
+                  ? { ...currentMode, value }
+                  : currentMode,
+              )
+            }
+            onSave={saveTodoEdit}
+            onDelete={() => removeTodo(mode.todoId)}
+            onCancel={() => setMode({ type: "idle" })}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

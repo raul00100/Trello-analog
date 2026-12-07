@@ -82,6 +82,7 @@ export default function BoardPage() {
           <ColumnList
             columns={boards[boardId].lists}
             setColumns={handleColumns}
+            currentBoardId={boards[boardId].id}
             openColumnId={openColumnId}
           />
         </motion.div>

@@ -17,6 +17,10 @@ export default function HomePage() {
   const navigate = useNavigate();
   const [editingBoardId, setEditingBoardId] = useState<string | null>(null);
   const [newBoardDraft, setNewBoardDraft] = useState<Board | null>(null);
+  const [pendingColumnNavigation, setPendingColumnNavigation] = useState<{
+    boardIndex: number;
+    columnId: string;
+  } | null>(null);
   const editingBoard = boards.find((board) => board.id === editingBoardId);
   const editingBoardIndex = boards.findIndex(
     (board) => board.id === editingBoardId,
@@ -89,45 +93,61 @@ export default function HomePage() {
           Add board
         </button>
 
-        {modalBoard && (newBoardDraft !== null || editingBoardIndex !== -1) && (
-          <BoardEditModal
-            key={modalBoard.id}
-            board={modalBoard}
-            isCreating={newBoardDraft !== null}
-            onSave={(name) => {
-              if (newBoardDraft) {
-                addBoard(name);
-                setNewBoardDraft(null);
-                return;
-              }
-              if (!editingBoard) return;
-              setBoards((currentBoards) =>
-                currentBoards.map((board) =>
-                  board.id === editingBoard.id ? { ...board, name } : board,
-                ),
-              );
-              setEditingBoardId(null);
-            }}
-            onDelete={() => {
-              if (!editingBoard) return;
-              setBoards((currentBoards) =>
-                currentBoards.filter((board) => board.id !== editingBoard.id),
-              );
-              setEditingBoardId(null);
-            }}
-            onCancel={() => {
-              setEditingBoardId(null);
-              setNewBoardDraft(null);
-            }}
-            onOpenColumn={(columnId) => {
-              if (!editingBoard || editingBoardIndex === -1) return;
-              setEditingBoardId(null);
-              navigate(`/board/${editingBoardIndex}`, {
-                state: { openColumnId: columnId },
-              });
-            }}
-          />
-        )}
+        <AnimatePresence
+          onExitComplete={() => {
+            if (!pendingColumnNavigation) return;
+            navigate(`/board/${pendingColumnNavigation.boardIndex}`, {
+              state: { openColumnId: pendingColumnNavigation.columnId },
+            });
+            setPendingColumnNavigation(null);
+          }}
+        >
+          {modalBoard &&
+            (newBoardDraft !== null || editingBoardIndex !== -1) && (
+              <BoardEditModal
+                key={modalBoard.id}
+                board={modalBoard}
+                isCreating={newBoardDraft !== null}
+                onSave={(name) => {
+                  if (newBoardDraft) {
+                    addBoard(name);
+                    setNewBoardDraft(null);
+                    return;
+                  }
+                  if (!editingBoard) return;
+                  setBoards((currentBoards) =>
+                    currentBoards.map((board) =>
+                      board.id === editingBoard.id
+                        ? { ...board, name }
+                        : board,
+                    ),
+                  );
+                  setEditingBoardId(null);
+                }}
+                onDelete={() => {
+                  if (!editingBoard) return;
+                  setBoards((currentBoards) =>
+                    currentBoards.filter(
+                      (board) => board.id !== editingBoard.id,
+                    ),
+                  );
+                  setEditingBoardId(null);
+                }}
+                onCancel={() => {
+                  setEditingBoardId(null);
+                  setNewBoardDraft(null);
+                }}
+                onOpenColumn={(columnId) => {
+                  if (!editingBoard || editingBoardIndex === -1) return;
+                  setPendingColumnNavigation({
+                    boardIndex: editingBoardIndex,
+                    columnId,
+                  });
+                  setEditingBoardId(null);
+                }}
+              />
+            )}
+        </AnimatePresence>
       </motion.main>
     </AnimatePresence>
   );
