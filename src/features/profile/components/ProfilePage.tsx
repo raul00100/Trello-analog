@@ -7,6 +7,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useNavigate } from "react-router-dom";
 import { useSharedProvider } from "../../../shared/context/useSharedProvider";
 import { getSupabaseClient } from "../../../shared/lib/supabaseClient";
+import ChangeEmailSection from "./ChangeEmailSection";
 import ChangePasswordSection from "./ChangePasswordSection";
 
 export default function ProfilePage() {
@@ -126,7 +127,17 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <ChangePasswordSection />
+      {user && (
+        <>
+          <ChangeEmailSection
+            currentEmail={user.email ?? ""}
+            emailConfirmed={Boolean(user.email_confirmed_at)}
+          />
+          <ChangePasswordSection
+            emailConfirmed={Boolean(user.email_confirmed_at)}
+          />
+        </>
+      )}
     </main>
   );
 }
