@@ -4,20 +4,14 @@ import { Link, useLocation } from "react-router-dom";
 import FormatPaintIcon from "@mui/icons-material/FormatPaint";
 import SearchIcon from "@mui/icons-material/Search";
 import HomeIcon from "@mui/icons-material/Home";
-import LogoutIcon from "@mui/icons-material/Logout";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import type { ReactNode } from "react";
 
-type PanelSettingProps = {
-  onSignOut: () => void;
-};
-
-type SettingOption =
-  | { label: string; icon: ReactNode; path: string }
-  | { label: string; icon: ReactNode; onClick: () => void };
+type SettingOption = { label: string; icon: ReactNode; path: string };
 
 const icons = "mr-2 lg:scale-105 scale-95";
 
-export default function PanelSetting({ onSignOut }: PanelSettingProps) {
+export default function PanelSetting() {
   const location = useLocation();
   const pathname = location.pathname;
 
@@ -38,9 +32,9 @@ export default function PanelSetting({ onSignOut }: PanelSettingProps) {
       path: "/search",
     },
     {
-      label: "Sign out",
-      icon: <LogoutIcon className={icons} />,
-      onClick: onSignOut,
+      label: "Profile",
+      icon: <PersonOutlineIcon className={icons} />,
+      path: "/profile",
     },
   ];
 
@@ -63,24 +57,14 @@ export default function PanelSetting({ onSignOut }: PanelSettingProps) {
             <li
               key={idx}
               className={`${optionClassName} ${
-                "path" in option && pathname === option.path
+                pathname === option.path
                   ? "underline scale-105 text-white underline-offset-3 hover:animate-pulse"
                   : ""
               }`}
             >
-              {"onClick" in option ? (
-                <button
-                  type="button"
-                  onClick={option.onClick}
-                  className={controlClassName}
-                >
-                  {contents}
-                </button>
-              ) : (
-                <Link to={option.path} className={controlClassName}>
-                  {contents}
-                </Link>
-              )}
+              <Link to={option.path} className={controlClassName}>
+                {contents}
+              </Link>
             </li>
           );
         })}

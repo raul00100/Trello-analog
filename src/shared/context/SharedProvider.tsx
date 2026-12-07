@@ -258,6 +258,17 @@ export const SharedProvider: FC<{ children: ReactNode }> = ({ children }) => {
     if (error) throw error;
   };
 
+  const sendPasswordReset = async (email: string) => {
+    const emailError = validateEmail(email);
+    if (emailError) throw new Error(emailError);
+
+    const { error } = await getSupabaseClient().auth.resetPasswordForEmail(
+      email.trim(),
+      { redirectTo: `${window.location.origin}/reset-password` },
+    );
+    if (error) throw error;
+  };
+
   const register = async (name: string, email: string, password: string) => {
     const validationError = validateRegistration(
       name,
@@ -347,6 +358,7 @@ export const SharedProvider: FC<{ children: ReactNode }> = ({ children }) => {
       value={{
         authStatus,
         signIn,
+        sendPasswordReset,
         register,
         signOut,
         boards,

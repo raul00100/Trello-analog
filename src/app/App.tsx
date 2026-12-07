@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useThemes } from "../features/themes/model/themeStore";
 import AuthPage from "../features/auth/components/AuthPage";
+import PasswordResetPage from "../features/auth/components/PasswordResetPage";
 import BoardPage from "../features/boardContent/components/BoardPage";
 import SearchPage from "../features/search/components/SearchPage";
 import ThemeSelector from "../features/themes/components/ThemeSelector";
+import ProfilePage from "../features/profile/components/ProfilePage";
 import HomePage from "./HomePage";
 import { useSharedProvider } from "../shared/context/useSharedProvider";
 import Error404 from "./Error404";
 import NavPanel from "./panel/NavPanel";
 
 export default function App() {
+  const { pathname } = useLocation();
   const { authStatus, storageStatus, storageError, retryStorage, setMore } =
     useSharedProvider();
   const { currentTheme, themesOptions } = useThemes();
@@ -21,6 +24,10 @@ export default function App() {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme) useThemes.setState({ currentTheme: savedTheme });
   }, []);
+
+  if (pathname === "/reset-password") {
+    return <PasswordResetPage />;
+  }
 
   if (storageStatus === "error" && authStatus !== "signedIn") {
     return (
@@ -123,6 +130,17 @@ export default function App() {
                 onClick={() => setMore(false)}
               >
                 <ThemeSelector />
+              </div>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <div
+                className="min-h-0 w-full flex-1 overflow-auto"
+                onClick={() => setMore(false)}
+              >
+                <ProfilePage />
               </div>
             }
           />

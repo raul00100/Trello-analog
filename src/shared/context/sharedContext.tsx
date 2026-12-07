@@ -5,6 +5,7 @@ import type { Dispatch, SetStateAction } from "react";
 type ContextType = {
   authStatus: "loading" | "signedOut" | "signedIn";
   signIn: (email: string, password: string) => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<boolean>;
   signOut: () => Promise<void>;
   boards: Board[];

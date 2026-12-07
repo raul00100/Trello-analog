@@ -23,8 +23,7 @@ const headerStyle =
 const buttonHeader = "flex items-center cursor-pointer ";
 
 export default function NavPanel() {
-  const { boards, more, setMore, setSearchColumn, signOut } =
-    useSharedProvider();
+  const { boards, more, setMore, setSearchColumn } = useSharedProvider();
   const reduceMotion = useReducedMotion();
   const location = useLocation();
   const pathname = location.pathname;
@@ -43,15 +42,6 @@ export default function NavPanel() {
   const boardId = validRouteBoardId ?? lastBoardId ?? 0;
   const selectedBoard = lastBoardId !== null ? boards[lastBoardId] : undefined;
   const returnToBoard = !isBoard && !isHome && selectedBoard;
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-    } catch (error) {
-      window.alert(
-        error instanceof Error ? error.message : "Could not sign out.",
-      );
-    }
-  };
 
   // animation for a folding and unfolding panel
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -210,7 +200,7 @@ export default function NavPanel() {
           </p>
         </div>
 
-        <PanelSetting onSignOut={() => void handleSignOut()} />
+        <PanelSetting />
       </div>
     </header>
   );
